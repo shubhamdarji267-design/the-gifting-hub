@@ -1,0 +1,3 @@
+import {NextRequest,NextResponse} from 'next/server';
+import {supabaseAdmin} from '@/lib/supabase';
+export async function GET(req:NextRequest){const token=req.headers.get('authorization')?.replace(/^Bearer\s+/i,'');if(!token)return NextResponse.json({error:'Unauthorized'},{status:401});const db=supabaseAdmin();const {data,error:authError}=await db.auth.getUser(token);if(authError||!data.user?.email)return NextResponse.json({error:'Unauthorized'},{status:401});const {data:orders,error}=await db.from('orders').select('id,order_number,order_status,total_amount,created_at').eq('customer_email',data.user.email).order('created_at',{ascending:false}).limit(50);if(error)return NextResponse.json({error:error.message},{status:500});return NextResponse.json({orders:orders||[]})}

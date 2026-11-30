@@ -1,0 +1,3 @@
+import Customizer from '@/components/Customizer';
+const products:Record<string,{name:string,price:number}>={'photo-mug':{name:'Personalised Photo Mug',price:499},'photo-frame':{name:'Custom Photo Frame',price:799},cushion:{name:'Personalised Cushion',price:699},keychain:{name:'Engraved Wooden Keychain',price:399}};
+export default async function CustomizePage({params}:{params:{slug:string}}){const p=products[params.slug];if(!p)return <main className="wrap section"><h1>Product not found</h1></main>;return <main className="wrap section"><a href="/">← Back to shop</a><h1>{p.name}</h1><Customizer slug={params.slug} price={p.price}/></main>}

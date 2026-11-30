@@ -1,0 +1,4 @@
+Temporary hosting target: Vercel (Next.js)
+Custom domain: Not required for initial testing; use the assigned vercel.app URL.
+Required before deployment: GitHub repository, Vercel account, Supabase project, environment variables.
+Do not commit .env.local or production secrets.
